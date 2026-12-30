@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dynamic CauKer · Causal time series lab</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <strong
+        ><svg
+          width="31"
+          height="28"
+          viewBox="0 0 31 28"
+          fill="none"
+          stroke="#50d9c3"
+          stroke-width="2.5"
+        >
+          <path d="M1 15h5L11 3l7 22 6-15 3 5h4" />
+          <path opacity=".5" d="M1 21h6l4-8 6 5 5-13h8" /></svg
+        >Dynamic CauKer</strong
+      >
+      <nav id="tabs"></nav>
+      <button id="help">Recipe ↗</button>
+    </header>
+    <main>
+      <div id="bar">
+        <div>
+          <small id="eyebrow"></small>
+          <h1></h1>
+        </div>
+        <div id="actions"></div>
+      </div>
+      <div id="layout">
+        <aside></aside>
+        <article></article>
+      </div>
+      <footer>
+        Dynamic CauKer · Independent research implementation
+        <a
+          href="https://arxiv.org/abs/2508.02879"
+          target="_blank"
+          rel="noopener"
+          >Xie et al. · CauKer ↗</a
+        >
+      </footer>
+    </main>
+    <dialog>
+      <form method="dialog"><button>Close ×</button></form>
+      <small>METHOD NOTES</small>
+      <h1>From kernels to regimes</h1>
+      <h3>01　Sample two Gaussian processes</h3>
+      <p>
+        Each root uses an independent standard normal vector transformed by the
+        Cholesky factor of the same covariance matrix. Means trend in opposite
+        directions. Sum uses 65% RBF and 35% periodic covariance. Product makes
+        recurring patterns fade with distance.
+      </p>
+      <h3>02　Propagate through a graph</h3>
+      <p>
+        Click a node to inspect its incoming coefficients. Zero removes an edge.
+        Each hidden node and output applies its activation to a weighted sum
+        plus bias, then adds Gaussian noise. The graph follows a fixed
+        topological order.
+      </p>
+      <h3>03　Vary the mechanism</h3>
+      <p>
+        Fixed uses A throughout. Schedule changes A → B → C and can blend each
+        node’s functions over time. Markov jumps uniformly to one of the two
+        other graphs with the selected probability per step. Policy chooses a
+        graph at each step.
+      </p>
+      <h3>04　Inspect the controller</h3>
+      <p>
+        Tabular Q-learning uses the previous graph and the signs of the two
+        roots. Reward is −|Y − target| minus a cost for changing graphs.
+        Training explores with probability ε. Evaluation takes the largest Q.
+        Signs omit history, so this is a partially observed control experiment.
+        The paired replay uses the same roots and shocks in all graphs.
+      </p>
+      <h3>05　Infer the active regime</h3>
+      <p>
+        Train a small neural classifier on observed node values and
+        interactions. During blends the label is the incoming regime. Test on a
+        fresh trajectory, then sweep control parameters. High accuracy may
+        reflect a predictable schedule. Compare across seeds.
+      </p>
+      <p>
+        <a
+          href="https://arxiv.org/pdf/2508.02879"
+          target="_blank"
+          rel="noopener"
+          >Read the original CauKer paper ↗</a
+        >
+      </p>
+      <p>
+        The paper samples kernel compositions, means, graphs and activations for
+        synthetic pretraining. This lab uses editable mechanisms. Switching,
+        control, and the regime classifier are independent extensions.
+      </p>
+    </dialog>
+    <script src="engine.js"></script>
+    <script src="results.js"></script>
+    <script src="control.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
