@@ -19,3 +19,7 @@ Independently generate a noisy supercritical pitchfork dx = (μx − x³)dt + σ
 ## External checks
 
 Apply frozen abrupt-event detectors directly to standardized annual Nile flows, using only the initial 24 observations to calibrate scale. Report all alarm years against a historical reference near 1898. No tuning or pooled significance from this record. For UCR, preserve official train/test partitions, fit a separate random forest to frozen features per dataset, report dataset-level accuracy and an unweighted mean. A paper-matched result requires the published encoder, pretraining recipe, corpus sizes and all 128 splits.
+
+### Transfer pilot · specified after detection, before classification
+
+GunPoint, Coffee and ECG200 are small fixed-length datasets available here. Use native sample order, per-example z normalization, 8 equal temporal bins of mean and standard deviation per frozen channel, 200-tree random forests with scikit-learn defaults and paired seeds 0–7. Include raw normalized samples. Report each dataset and the equal-weight three-dataset mean, without test selection. The eight forests reuse the same test records. These are descriptive results.
