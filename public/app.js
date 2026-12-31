@@ -354,7 +354,7 @@ function render() {
   if (tab === 2) training();
   if (tab === 3) inference();
   if (tab === 4) phase();
-  if (tab === 5) study();
+  if (tab === 5) research();
   if ($("#toggle") && $("aside").classList.contains("open"))
     $("#toggle").textContent = "Hide";
 }
@@ -1213,3 +1213,4 @@ window.addEventListener("resize", () => {
   }, 120);
 });
 update();
+if (location.hash === "#benchmark") go(5);

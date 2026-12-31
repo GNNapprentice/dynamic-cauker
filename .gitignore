@@ -3,3 +3,7 @@
 node_modules
 .DS_Store
 check.html
+
+research/weights/
+__pycache__/
+.venv/

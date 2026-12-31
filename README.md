@@ -4,6 +4,14 @@ An interactive laboratory for time-varying structural causal models, regime iden
 
 **Start locally** — Open [public/index.html](public/index.html) in a browser. All computation runs on your CPU. No server, package installation, API keys or GPU required.
 
+## Output-only detection and real transfer
+
+[Read the DC-02 research report](research/REPORT.md) · [Evaluation protocol](research/PROTOCOL.md)
+
+Open **Study → Event detection** for paired event scores, replay plots and null controls. **Study → UCR transfer** compares raw samples and four frozen encoders on three official classification datasets. **Identification** retains the original five-channel experiments.
+
+Markov pretraining reached 0.381 abrupt event F1 versus 0.403 for a two-window contrast. Its 93.53% mean UCR pilot accuracy was close to 93.56% with random frozen features. The full 128-dataset Mantis comparison remains open.
+
 ## How to explore
 
 | Workspace | Experiment |
