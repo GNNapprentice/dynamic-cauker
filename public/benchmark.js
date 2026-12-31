@@ -21,15 +21,21 @@ function research() {
     "UCR transfer",
     "Early warning",
     "Observability",
+    "Transport",
   ];
   $("#actions").innerHTML = btn(
     "Export results",
-    "save({Results,Control,DC02,Transfer,DC03,ScaleRuns},'dynamic-cauker-study')",
+    "save({Results,Control,DC02,Transfer,DC03,ScaleRuns,DC04},'dynamic-cauker-study')",
   );
   $("h1").textContent = pages[studyPanel];
   $("#eyebrow").textContent = "06 / Research benchmark";
   if (studyPanel >= 3) {
-    $("article").innerHTML = studyPanel === 3 ? warningView() : sensorsView();
+    $("article").innerHTML =
+      studyPanel === 3
+        ? warningView()
+        : studyPanel === 4
+          ? sensorsView()
+          : transportView();
   } else if (!studyPanel) {
     $("aside").innerHTML = sidebar();
     study();

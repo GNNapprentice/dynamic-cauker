@@ -4,6 +4,12 @@ An interactive laboratory for time-varying structural causal models, regime iden
 
 **Start locally** — Open [public/index.html](public/index.html) in a browser. All computation runs on your CPU. No server, package installation, API keys or GPU required.
 
+## Transport across trajectories
+
+[Study → Transport](public/index.html#transport) · [DC-04 derivation and benchmark](research/DC04.md)
+
+Compare three paths with identical snapshot distributions. Change the observation window and inspect all six possible assignments. A fixed relabeling has zero optimal path cost. A mid-window switch can preserve every snapshot and still alter the distribution of whole paths. A separate rolling Wasserstein detector scored 0.357 abrupt F1 versus 0.385 for mean contrast.
+
 ## Early warning and observability
 
 [DC-03 protocol, derivation and results](research/DC03.md)

@@ -26,6 +26,8 @@ for (const file of [
   "dc03",
   "scale",
   "anticipation",
+  "dc04",
+  "transport",
   "benchmark",
   "app",
 ]) {
@@ -57,3 +59,23 @@ assert.match(els.article.innerHTML, /ECG200/);
 vm.runInContext("studyPanel=0;research()", ctx);
 assert.match(els.article.innerHTML, /Paired results/);
 console.log("All research views rendered");
+for (const mode of ["Relabel only", "Single switch", "Policy", "Markov"]) {
+  const values = vm.runInContext(
+    `(()=>{
+ studyPanel=5;ot.mode='${mode}';research()
+ const {fixed,moving}=ensemble,n=c.n
+ for(let j=0;j<n;j++){
+   if(pathCosts(fixed,moving,j,j).costs.some(x=>!Number.isFinite(x))||Math.min(...pathCosts(fixed,moving,j,j).costs)!==0)throw Error('Marginal change')
+ }
+ const paths=pathCosts(fixed,moving,0,n-1)
+ return [paths.costs[paths.best],paths.costs[0]]
+ })()`,
+    ctx,
+  );
+  assert.match(els.article.innerHTML, /Path W₂/);
+  assert.doesNotMatch(els.article.innerHTML, /NaN|undefined|Infinity/);
+  assert.ok(values[0] <= values[1]);
+  if (mode === "Relabel only") assert.equal(values[0], 0);
+  if (mode === "Single switch") assert.ok(values[0] > 0);
+}
+console.log("Path coupling checks passed");

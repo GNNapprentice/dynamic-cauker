@@ -1214,3 +1214,8 @@ window.addEventListener("resize", () => {
 });
 update();
 if (location.hash === "#benchmark") go(5);
+
+if (location.hash === "#transport") {
+  studyPanel = 5;
+  go(5);
+}

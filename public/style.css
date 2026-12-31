@@ -530,3 +530,28 @@ code {
   gap: 6px;
   padding: 10px 12px;
 }
+#otlab {
+  display: grid;
+  gap: 16px;
+  margin: 16px 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+#otlab .grid {
+  align-items: stretch;
+}
+.ot-choice {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 6px;
+}
+.ot-choice button {
+  font: 12px var(--mono);
+  padding: 9px 4px;
+}
+.ot-bar {
+  display: flex;
+  height: 8px;
+  margin: 8px 0 12px;
+  border-radius: 4px;
+  overflow: hidden;
+}
