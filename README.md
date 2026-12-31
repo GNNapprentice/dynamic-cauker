@@ -4,6 +4,12 @@ An interactive laboratory for time-varying structural causal models, regime iden
 
 **Start locally** — Open [public/index.html](public/index.html) in a browser. All computation runs on your CPU. No server, package installation, API keys or GPU required.
 
+## Stationary joinings
+
+[Study → Joinings](public/index.html#joinings) · [DC-05 derivation, experiments and limits](research/DC05.md)
+
+Two processes can look identical at every snapshot while switching at radically different rates. Select two jump rates, inspect the transition matrices and replay both processes with shared GP inputs. For binary chains switching at 10% and 90%, the best stationary online pairing disagrees 44.44% of the time. A two-step bridge reaches the stationary optimum of 40% using lookahead. Explore where the proof applies and where only bounds are available.
+
 ## Transport across trajectories
 
 [Study → Transport](public/index.html#transport) · [DC-04 derivation and benchmark](research/DC04.md)

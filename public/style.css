@@ -555,3 +555,27 @@ code {
   border-radius: 4px;
   overflow: hidden;
 }
+.joint-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 3px;
+  min-width: 500px;
+  text-align: center;
+  align-items: center;
+  font: 11px var(--mono);
+}
+.joint-grid button {
+  border-radius: 3px;
+  border: 0;
+  font: 11px var(--mono);
+  padding: 6px 0;
+}
+.joint-grid button.picked,
+.joint-grid button:hover {
+  outline: 2px solid #101f32;
+  outline-offset: -2px;
+}
+.joint-grid span {
+  padding: 4px;
+  color: var(--muted);
+}

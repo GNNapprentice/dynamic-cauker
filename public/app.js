@@ -1219,3 +1219,8 @@ if (location.hash === "#transport") {
   studyPanel = 5;
   go(5);
 }
+
+if (location.hash === "#joinings") {
+  studyPanel = 6;
+  go(5);
+}

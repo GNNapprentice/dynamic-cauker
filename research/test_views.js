@@ -28,6 +28,10 @@ for (const file of [
   "anticipation",
   "dc04",
   "transport",
+  "bounds",
+  "couplings",
+  "joint-replay",
+  "joinings",
   "benchmark",
   "app",
 ]) {
@@ -79,3 +83,17 @@ for (const mode of ["Relabel only", "Single switch", "Policy", "Markov"]) {
   if (mode === "Single switch") assert.ok(values[0] > 0);
 }
 console.log("Path coupling checks passed");
+for (const [k, p, q, mode] of [
+  [2, 10, 90, "Bridge"],
+  [3, 4, 12, "Online"],
+  [3, 50, 50, "Independent"],
+]) {
+  vm.runInContext(
+    `studyPanel=6;jc.mode="${mode}";selectRates(${k},${p},${q})`,
+    ctx,
+  );
+  assert.match(els.article.innerHTML, /All stationary joinings/);
+  assert.doesNotMatch(els.article.innerHTML, /NaN|undefined|Infinity/);
+  if (k === 2) assert.match(els.article.innerHTML, /Optimum · 40.00%/);
+}
+console.log("Joinings views passed");

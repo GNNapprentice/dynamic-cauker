@@ -22,10 +22,11 @@ function research() {
     "Early warning",
     "Observability",
     "Transport",
+    "Joinings",
   ];
   $("#actions").innerHTML = btn(
     "Export results",
-    "save({Results,Control,DC02,Transfer,DC03,ScaleRuns,DC04},'dynamic-cauker-study')",
+    "save({Results,Control,DC02,Transfer,DC03,ScaleRuns,DC04,JointBounds,JointReplay,jointDraw},'dynamic-cauker-study')",
   );
   $("h1").textContent = pages[studyPanel];
   $("#eyebrow").textContent = "06 / Research benchmark";
@@ -35,7 +36,9 @@ function research() {
         ? warningView()
         : studyPanel === 4
           ? sensorsView()
-          : transportView();
+          : studyPanel === 5
+            ? transportView()
+            : joiningsView();
   } else if (!studyPanel) {
     $("aside").innerHTML = sidebar();
     study();
