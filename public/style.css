@@ -525,3 +525,8 @@ code {
     font-size: 10px;
   }
 }
+.research-nav {
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 12px;
+}

@@ -13,7 +13,7 @@ fs.writeFileSync(
 async function run(){
  const click=s=>{let b=[...document.querySelectorAll('button')].find(b=>b.textContent===s);if(!b||b.disabled)throw Error(s);b.click()}
  const wait=async()=>{while(busy)await new Promise(r=>setTimeout(r,50))}
- click('Controller');click('Use in generator');click('Training');click('Train from scratch');await wait();click('Fine-tune');await wait();click('Inference →');click('New test draw');click('Phase map');click('Run 49 policies');await wait();click('Reward');click('Inspect policy');click('Study');click('UCR transfer');click('Identification');click('Event detection');click('Generator');click('Reset')
+ click('Controller');click('Use in generator');click('Training');click('Train from scratch');await wait();click('Fine-tune');await wait();click('Inference →');click('New test draw');click('Phase map');click('Run 49 policies');await wait();click('Reward');click('Inspect policy');click('Study');click('Observability');click('Early warning');click('UCR transfer');click('Identification');click('Event detection');click('Generator');click('Reset')
  if(!document.title.startsWith('ERROR'))document.title='PASS · Dynamic CauKer'
 }
 run().catch(e=>document.title='FAILED '+e)

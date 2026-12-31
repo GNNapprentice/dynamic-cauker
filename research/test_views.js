@@ -23,6 +23,9 @@ for (const file of [
   "control",
   "dc02",
   "transfer",
+  "dc03",
+  "scale",
+  "anticipation",
   "benchmark",
   "app",
 ]) {
@@ -30,6 +33,20 @@ for (const file of [
   if (file === "app") src = src.replace(/\nupdate\(\);\n/, "\n");
   vm.runInContext(src, ctx);
 }
+for (const name of vm.runInContext("Object.keys(dcLabels)", ctx)) {
+  vm.runInContext("warningCase=" + JSON.stringify(name) + ";research()", ctx);
+  assert.match(els.article.innerHTML, /First alarm/);
+  assert.doesNotMatch(els.article.innerHTML, /NaN|undefined|Infinity/);
+}
+vm.runInContext("studyPanel=4;research()", ctx);
+assert.match(els.article.innerHTML, /Paired sensors/);
+assert.ok(
+  vm.runInContext(
+    "sensorDraw(.5,1,42).every(x=>(x.p>.5)===(x.instant===1))",
+    ctx,
+  ),
+);
+vm.runInContext("studyPanel=1", ctx);
 for (const name of vm.runInContext("Object.keys(cases)", ctx)) {
   vm.runInContext("condition=" + JSON.stringify(name) + ";research()", ctx);
   assert.match(els.article.innerHTML, /Test replay/);

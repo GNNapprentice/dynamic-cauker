@@ -1,4 +1,4 @@
-let studyPanel = 1,
+let studyPanel = 3,
   condition = "abrupt",
   detector = "Markov";
 const cases = {
@@ -15,14 +15,22 @@ const cases = {
 };
 const average = (a) => a.reduce((s, v) => s + v, 0) / a.length;
 function research() {
-  const pages = ["Identification", "Event detection", "UCR transfer"];
+  const pages = [
+    "Identification",
+    "Event detection",
+    "UCR transfer",
+    "Early warning",
+    "Observability",
+  ];
   $("#actions").innerHTML = btn(
     "Export results",
-    "save({Results,Control,DC02,Transfer},'dynamic-cauker-study')",
+    "save({Results,Control,DC02,Transfer,DC03,ScaleRuns},'dynamic-cauker-study')",
   );
   $("h1").textContent = pages[studyPanel];
   $("#eyebrow").textContent = "06 / Research benchmark";
-  if (!studyPanel) {
+  if (studyPanel >= 3) {
+    $("article").innerHTML = studyPanel === 3 ? warningView() : sensorsView();
+  } else if (!studyPanel) {
     $("aside").innerHTML = sidebar();
     study();
   } else {
@@ -37,7 +45,7 @@ function research() {
   }
   $("article").insertAdjacentHTML(
     "afterbegin",
-    '<section class="pad flex">' +
+    '<section class="pad flex research-nav">' +
       pages
         .map((x, i) =>
           btn(

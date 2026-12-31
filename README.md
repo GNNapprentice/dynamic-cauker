@@ -4,6 +4,14 @@ An interactive laboratory for time-varying structural causal models, regime iden
 
 **Start locally** — Open [public/index.html](public/index.html) in a browser. All computation runs on your CPU. No server, package installation, API keys or GPU required.
 
+## Early warning and observability
+
+[DC-03 protocol, derivation and results](research/DC03.md)
+
+**Study → Early warning** measures whether the first alarm anticipates a change in stability. Compare score traces, null controls and warning budgets on noisy pitchfork and Hopf systems. With a 10% nominal false-alarm budget, Markov pretraining warned on 6.45% of base paths. Doubling noise triggered alarms on 97.51% of stable controls.
+
+**Study → Observability** lets you vary switching and sensor noise on a shared trajectory. Compare an exact one-step classifier with the Bayesian filter and explore when observing an entire output history conveys no regime information.
+
 ## Output-only detection and real transfer
 
 [Read the DC-02 research report](research/REPORT.md) · [Evaluation protocol](research/PROTOCOL.md)
